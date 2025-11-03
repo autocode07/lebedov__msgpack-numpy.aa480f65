@@ -148,12 +148,10 @@ if msgpack.version < (0, 4, 0):
 
 elif msgpack.version < (1, 0, 0):
     class Packer(_Packer):
-        def __init__(self, default=None,
-                     unicode_errors='strict',
-                     use_single_float=False,
-                     autoreset=1,
-                     use_bin_type=True,
-                     strict_types=False):
+
+        def __init__(self, default=None, unicode_errors='strict',
+            use_single_float=False, autoreset=1, use_bin_type=True,
+            strict_types=False):
             default = functools.partial(encode, chain=default)
             super(Packer, self).__init__(default=default,
                                          unicode_errors=unicode_errors,
