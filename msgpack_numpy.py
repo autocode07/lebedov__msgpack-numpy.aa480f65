@@ -83,10 +83,10 @@ def decode(obj, chain=None):
                 # Check if b'kind' is in obj to enable decoding of data
                 # serialized with older versions (#20):
                 if b'kind' in obj and obj[b'kind'] == b'V':
+                    descr = obj[b'type']
+                else:
                     descr = [tuple(tostr(t) if type(t) is bytes else t for t in d) \
                              for d in obj[b'type']]
-                else:
-                    descr = obj[b'type']
                 return np.frombuffer(obj[b'data'],
                             dtype=_unpack_dtype(descr)).reshape(obj[b'shape'])
             else:
