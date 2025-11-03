@@ -46,29 +46,29 @@ def encode(obj, chain=None):
     """
     Data encoder for serializing numpy data types.
     """
-
     if isinstance(obj, np.ndarray):
-        # If the dtype is structured, store the interface description;
-        # otherwise, store the corresponding array protocol type string:
-        if obj.dtype.kind == 'V':
-            kind = b'V'
-            descr = obj.dtype.descr
-        else:
-            kind = b''
-            descr = obj.dtype.str
-        return {b'nd': True,
-                b'type': descr,
-                b'kind': kind,
-                b'shape': obj.shape,
-                b'data': ndarray_to_bytes(obj)}
-    elif isinstance(obj, (np.bool_, np.number)):
-        return {b'nd': False,
-                b'type': obj.dtype.str,
-                b'data': num_to_bytes(obj)}
+        # Handle numpy arrays
+        return {
+            b'nd': True,
+            b'type': obj.dtype.descr,
+            b'shape': obj.shape,
+            b'data': ndarray_to_bytes(obj)
+        }
+    elif isinstance(obj, (np.number, np.bool_)):
+        # Handle numpy scalar types
+        return {
+            b'nd': False,
+            b'type': obj.dtype.descr,
+            b'data': num_to_bytes(obj)
+        }
     elif isinstance(obj, complex):
-        return {b'complex': True,
-                b'data': obj.__repr__()}
+        # Handle complex numbers
+        return {
+            b'complex': True,
+            b'data': str(obj).encode()
+        }
     else:
+        # Fall back to chain function or return as-is
         return obj if chain is None else chain(obj)
 
 def decode(obj, chain=None):
