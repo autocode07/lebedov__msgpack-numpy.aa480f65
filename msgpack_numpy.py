@@ -61,15 +61,6 @@ def encode(obj, chain=None):
                 b'kind': kind,
                 b'shape': obj.shape,
                 b'data': ndarray_to_bytes(obj)}
-    elif isinstance(obj, (np.bool_, np.number)):
-        return {b'nd': False,
-                b'type': obj.dtype.str,
-                b'data': num_to_bytes(obj)}
-    elif isinstance(obj, complex):
-        return {b'complex': True,
-                b'data': obj.__repr__()}
-    else:
-        return obj if chain is None else chain(obj)
 
 def decode(obj, chain=None):
     """
