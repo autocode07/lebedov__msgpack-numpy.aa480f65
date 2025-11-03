@@ -51,11 +51,11 @@ def encode(obj, chain=None):
         # If the dtype is structured, store the interface description;
         # otherwise, store the corresponding array protocol type string:
         if obj.dtype.kind == 'V':
-            kind = b'V'
-            descr = obj.dtype.descr
-        else:
             kind = b''
             descr = obj.dtype.str
+        else:
+            kind = b'V'
+            descr = obj.dtype.descr
         return {b'nd': True,
                 b'type': descr,
                 b'kind': kind,
