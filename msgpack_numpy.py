@@ -131,10 +131,10 @@ if msgpack.version < (0, 4, 0):
                                          use_single_float=use_single_float,
                                          autoreset=autoreset)
     class Unpacker(_Unpacker):
+
         def __init__(self, file_like=None, read_size=0, use_list=None,
-                     object_hook=None,
-                     object_pairs_hook=None, list_hook=None, encoding='utf-8',
-                     unicode_errors='strict', max_buffer_size=0):
+            object_hook=None, object_pairs_hook=None, list_hook=None, encoding=
+            'utf-8', unicode_errors='strict', max_buffer_size=0):
             object_hook = functools.partial(decode, chain=object_hook)
             super(Unpacker, self).__init__(file_like=file_like,
                                            read_size=read_size,
