@@ -119,11 +119,10 @@ if msgpack.version < (1, 0, 0):
 # Maintain support for msgpack < 0.4.0:
 if msgpack.version < (0, 4, 0):
     class Packer(_Packer):
-        def __init__(self, default=None,
-                     encoding='utf-8',
-                     unicode_errors='strict',
-                     use_single_float=False,
-                     autoreset=1):
+
+        def __init__(self, default=None, encoding='utf-8', unicode_errors=
+            'strict', use_single_float=False, autoreset=1):
+            """TODO: Implement this function"""
             default = functools.partial(encode, chain=default)
             super(Packer, self).__init__(default=default,
                                          encoding=encoding,
