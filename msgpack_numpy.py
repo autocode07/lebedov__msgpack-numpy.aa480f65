@@ -280,14 +280,13 @@ def patch():
     """
     Monkey patch msgpack module to enable support for serializing numpy types.
     """
-
-    setattr(msgpack, 'Packer', Packer)
-    setattr(msgpack, 'Unpacker', Unpacker)
-    setattr(msgpack, 'load', unpack)
-    setattr(msgpack, 'loads', unpackb)
-    setattr(msgpack, 'dump', pack)
-    setattr(msgpack, 'dumps', packb)
-    setattr(msgpack, 'pack', pack)
-    setattr(msgpack, 'packb', packb)
-    setattr(msgpack, 'unpack', unpack)
-    setattr(msgpack, 'unpackb', unpackb)
+    msgpack.pack = pack
+    msgpack.packb = packb
+    msgpack.unpack = unpack
+    msgpack.unpackb = unpackb
+    msgpack.load = load
+    msgpack.loads = loads
+    msgpack.dump = dump
+    msgpack.dumps = dumps
+    msgpack.Packer = Packer
+    msgpack.Unpacker = Unpacker
