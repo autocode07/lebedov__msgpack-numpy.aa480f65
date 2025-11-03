@@ -250,8 +250,8 @@ def packb(o, **kwargs):
     """
     Pack an object and return the packed bytes.
     """
-
-    return Packer(**kwargs).pack(o)
+    packer = Packer(**kwargs)
+    return packer.pack(o)
 
 def unpack(stream, **kwargs):
     """
