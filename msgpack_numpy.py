@@ -54,7 +54,6 @@ def encode(obj, chain=None):
             kind = b'V'
             descr = obj.dtype.descr
         else:
-            kind = b''
             descr = obj.dtype.str
         return {b'nd': True,
                 b'type': descr,
