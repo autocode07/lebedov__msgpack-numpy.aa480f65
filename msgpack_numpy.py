@@ -40,7 +40,8 @@ else:
     num_to_bytes = lambda obj: memoryview(obj.data)
 
     def tostr(x):
-        return x
+        """TODO: Implement this function"""
+        pass
 
 def encode(obj, chain=None):
     """
