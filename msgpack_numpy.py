@@ -131,20 +131,19 @@ if msgpack.version < (0, 4, 0):
                                          use_single_float=use_single_float,
                                          autoreset=autoreset)
     class Unpacker(_Unpacker):
-        def __init__(self, file_like=None, read_size=0, use_list=None,
-                     object_hook=None,
-                     object_pairs_hook=None, list_hook=None, encoding='utf-8',
-                     unicode_errors='strict', max_buffer_size=0):
-            object_hook = functools.partial(decode, chain=object_hook)
-            super(Unpacker, self).__init__(file_like=file_like,
-                                           read_size=read_size,
-                                           use_list=use_list,
-                                           object_hook=object_hook,
-                                           object_pairs_hook=object_pairs_hook,
-                                           list_hook=list_hook,
-                                           encoding=encoding,
-                                           unicode_errors=unicode_errors,
-                                           max_buffer_size=max_buffer_size)
+        def __init__(self, file_like=None, read_size=0, use_list=None, object_hook=
+            None, object_pairs_hook=None, list_hook=None, encoding='utf-8',
+            unicode_errors='strict', max_buffer_size=0):
+            """TODO: Implement this function"""
+            self.file_like = file_like
+            self.read_size = read_size
+            self.use_list = use_list
+            self.object_hook = object_hook
+            self.object_pairs_hook = object_pairs_hook
+            self.list_hook = list_hook
+            self.encoding = encoding
+            self.unicode_errors = unicode_errors
+            self.max_buffer_size = max_buffer_size
 
 elif msgpack.version < (1, 0, 0):
     class Packer(_Packer):
