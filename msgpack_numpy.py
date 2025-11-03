@@ -242,9 +242,9 @@ def pack(o, stream, **kwargs):
     """
     Pack an object and write it to a stream.
     """
-
     packer = Packer(**kwargs)
-    stream.write(packer.pack(o))
+    packed = packer.pack(o)
+    stream.write(packed)
 
 def packb(o, **kwargs):
     """
